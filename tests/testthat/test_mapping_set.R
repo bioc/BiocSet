@@ -1,15 +1,22 @@
 context("mapping_set")
 
+library(org.Hs.eg.db)
+v <- packageVersion("org.Hs.eg.db")
+l3.24 <- v < "3.24"
+l3.23 <- v < "3.23"
+
 test_that("'go_sets()' works",
 {
-    library(org.Hs.eg.db)
     es <- go_sets(org.Hs.eg.db, "ENSEMBL")
 
     expect_s4_class(es, "BiocSet")
+    if (l3.24)
     expect_gte(dim(es_element(es))[1], 22432L)
     expect_identical(dim(es_element(es))[2], 1L)
+    if (l3.23)
     expect_gte(dim(es_set(es))[1], 18105L)
     expect_identical(dim(es_set(es))[2], 1L)
+    if (l3.24)
     expect_gte(dim(es_elementset(es))[1], 317035L)
     expect_identical(dim(es_elementset(es))[2], 2L)
     expect_true(.is_tbl_elementset(es_elementset(es)))
@@ -40,9 +47,11 @@ test_that("'go_sets()' works",
         ontology = c("CC", "MF"))
 
     expect_s4_class(es3, "BiocSet")
+    if (l3.24) {
     expect_identical(dim(es_element(es3)), c(0L, 1L))
     expect_identical(dim(es_set(es3)), c(0L, 3L))
     expect_identical(dim(es_elementset(es3)), c(0L, 2L))
+    }
     expect_true(.is_tbl_elementset(es_elementset(es3)))
 
     expect_error(go_sets(org.Hs.eg.db))
@@ -94,6 +103,7 @@ test_that("'map_add_set()' works",
     go <- go_sets(org.Hs.eg.db, "ENSEMBL")
     map <- map_add_set(go, GO.db, "GOID", "DEFINITION")
 
+    if (l3.23)
     expect_gte(length(map), 18105L)
     expect_identical(class(map), "character")
 
