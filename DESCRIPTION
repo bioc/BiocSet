@@ -1,6 +1,6 @@
 Package: BiocSet
 Title: Representing Different Biological Sets
-Version: 1.29.1
+Version: 1.29.2
 Authors@R: c(
     person("Bioconductor Package Maintainer", role = "cre",
            email = "maintainer@bioconductor.org"),
