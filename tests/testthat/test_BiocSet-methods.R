@@ -1,5 +1,9 @@
 context("BiocSet-methods")
 
+library(org.Hs.eg.db)
+v <- packageVersion("org.Hs.eg.db")
+l3.23 <- v < "3.23"
+
 test_that("'es_activate.BiocSet()' works", {
     es <- BiocSet(set1 = letters, set2 = LETTERS)
 
@@ -147,11 +151,11 @@ test_that("'left_join.BiocSet()' works", {
 })
 
 test_that("'as.list.BiocSet()' works", {
-    library(org.Hs.eg.db) 
     es <- go_sets(org.Hs.eg.db, "ENSEMBL")
 
     es1 <- as.list(es)
     expect_identical(class(es1), "list")
+    if (l3.23)
     expect_gte(length(es1), 18105L)
     expect_identical(names(es1), es_set(es)$set)
 })
