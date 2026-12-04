@@ -88,7 +88,7 @@ go_sets <- function(org, from, go = c("GO", "GOID"), evidence = NULL,
 #' kegg_sets("hsa")
 kegg_sets <- function(species)
 {
-    stopifnot(species %in% keggList("organism")[,"organism"])
+    stopifnot(species %in% keggList("genome")[,"genome"])
 
     name <- value <- NULL
     paths <- enframe(keggList("pathway", species))
